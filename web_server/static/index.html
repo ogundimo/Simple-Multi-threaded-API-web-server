@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SPA Web Client</title>
+    <script src="app.js"></script>
+</head>
+<body onload="onPageLoad()">
+
+    <!-- LOGIN SECTION -->
+    <div id="login-section" style="display:none;">
+        <h2>LOGIN</h2>
+        <p><input id="login-username" placeholder="Username" style="width: 300px; height: 40px;"></p>
+        <p><input id="login-password" placeholder="Password" style="width: 300px; height: 40px;"></p>
+        <button onclick="login()" style="font-size: 20px; padding: 12px 24px;">Login</button>
+        <p><button onclick="showSection('register-section')" style="font-size: 20px; padding: 12px 24px;">Register Here</button></p>
+    </div>
+
+    <!-- REGISTER SECTION -->
+    <div id="register-section" style="display:none;">
+        <h2>REGISTER</h2>
+        <p><input id="register-username" placeholder="Choose a username" style="width: 300px; height: 40px;"></p>
+        <p><input id="register-password" placeholder="Choose a password" style="width: 300px; height: 40px;"></p>
+        <button onclick="register()" style="font-size: 20px; padding: 12px 24px;">Register</button>
+        <p><button onclick="showSection('login-section')" style="font-size: 20px; padding: 12px 24px;">Back to Login</button></p>
+    </div>
+
+    <!-- MESSAGES SECTION -->
+    <div id="messages-section" style="display:none;">
+        <h2>MESSAGES</h2>
+        <p>Logged in as: <b><span id="current-user"></span></b></p>
+        <textarea id="new-message-text" placeholder="Write your message here" rows="4" cols="50"></textarea><br>
+        <button onclick="sendMessage()" style="font-size: 15px; padding: 6px 12px;">Send Message</button>
+        <button onclick="logout()" style="font-size: 15px; padding: 6px 12px;">Logout</button>
+        
+        <div id="filter-section">
+            <h2>FILTERS</h2>
+            <label>Enter a time filter below (In Unix Time):</label><br>
+            <textarea id="filter-input" placeholder="Filter Messages on Time" rows="2" cols="50"></textarea><br>
+            <button onclick="filterMessageByTime()" style="font-size: 15px; padding: 6px 12px;">Filter Messages</button>
+            <button onclick="resetMessages()" style="font-size: 15px; padding: 6px 12px;">Reset Messages</button>
+            <hr>
+        </div>
+        <div id="messages-container" style="overflow-y:auto;">
+            <!-- Messages will appear here -->
+        </div>
+        <div id="filter-messages-container" style="overflow-y:auto; display:none;">
+            <!-- Messages will appear here -->
+        </div>
+    </div>
+</body>
+</html>
